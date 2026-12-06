@@ -1,0 +1,10 @@
+table,issue,rule,rows_affected
+sales,Exact duplicate rows,Dropped duplicates (all columns identical),8
+sales,Mixed date formats (DD/MM/YYYY),Parsed both formats into one date type,61
+sales,Inconsistent city spelling,Trimmed whitespace and applied Title Case,352
+sales,Missing quantity,Imputed 1 (minimum order size),24
+sales,Negative unit_price (sign entry error),Took absolute value,15
+customers,Extra spaces / inconsistent casing in names,"Collapsed whitespace, Title Case, kept PT/CV prefix",12
+customers,Segment spelling variants,Mapped to Retail / SME / Corporate,41
+customers,Missing join_date,Kept as NULL (no reliable way to impute),4
+customers,"Duplicate customer_id (same customer, different spelling)",Kept first record after standardising,4
