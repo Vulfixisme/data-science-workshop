@@ -22,7 +22,7 @@ import pandas as pd
 from fastapi import FastAPI, Header, HTTPException, Query
 
 BASE = Path(__file__).resolve().parent
-DATA_DIR = BASE.parent / "data"
+DATA_DIR = BASE.parent / "data" / "raw"
 API_KEY = os.getenv("WORKSHOP_API_KEY")  # kosongkan untuk tanpa autentikasi
 
 
@@ -31,7 +31,7 @@ def _load(rel: str) -> pd.DataFrame:
     return pd.read_csv(p, dtype=str, keep_default_na=False)
 
 
-SALES = _load("sales_raw.csv")
+SALES = _load("sales_q1_raw.csv")
 SALES_Q2 = _load("sales_q2_raw.csv")
 CUSTOMERS = _load("customers_raw.csv")
 

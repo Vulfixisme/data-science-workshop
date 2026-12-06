@@ -11,3 +11,6 @@ venv/
 # Output lokal
 *.log
 .DS_Store
+# Generated warehouse (rebuild with: python src/pipeline.py)
+data/warehouse.duckdb
+data/warehouse.duckdb.wal

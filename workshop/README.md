@@ -1,3 +1,5 @@
+> **Archived workshop material.** This folder keeps the original instructions of the workshop this project is based on. Paths below refer to the original repository layout; the raw data now lives in `data/raw/` and the DuckDB-based solution is documented in the [root README](../README.md).
+
 # Workshop: Membangun Data Pipeline Sederhana — dari API ke Dashboard
 
 Peserta membangun pipeline **Extract (API) → Transform (pandas) → Load (PostgreSQL) → SQL → Dashboard** menggunakan **VS Code**, Python, dan Git — alat yang sama dengan yang dipakai di dunia kerja.
