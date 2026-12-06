@@ -1,51 +1,59 @@
-# Business Insights & Recommendations
+# Findings and Recommendations
 
-**Scope:** 560 transactions, 60 customers, 5 cities, 7 products · 1 Jan – 30 Jun 2026
-**Audience:** Head of Sales / Commercial team
-**Evidence:** every number below is produced by [`notebooks/02_eda.ipynb`](../notebooks/02_eda.ipynb) and reproduced in [`sql/analysis.sql`](../sql/analysis.sql).
+Data: 560 transactions and 60 customers, 1 January to 30 June 2026. All numbers come from `notebooks/02_eda.ipynb` and `sql/analysis.sql` (query names in brackets).
 
----
+## Summary
 
-## Executive summary
+Revenue for the six months was Rp 275.1M. Q2 brought in Rp 128.7M, 12.1% less than Q1 (Rp 146.4M). Customers didn't leave and orders didn't get smaller. Customers just ordered less often. Most of the loss happened in April, in four of the five cities, and in device sales.
 
-Revenue for H1 2026 was **Rp 275.1M**. Q2 came in **12.1% below Q1** (Rp 128.7M vs Rp 146.4M). The decline is a **frequency problem, not a churn or pricing problem**: every Q1 customer bought again in Q2 and average order value was unchanged, but most customers ordered less often. The loss is concentrated in **April**, in **four of five cities** (Malang grew strongly), and in **device sales**.
+## What I found
 
-## Key findings
+**1. Fewer orders, same order size** (q01, q03)
+Transactions fell from 300 to 260 (-13.3%). Average order value went from Rp 487,833 to Rp 495,000 (+1.5%). A Mann-Whitney test found no difference in order values between the quarters (p = 0.88).
 
-| # | Finding | Evidence | Confidence |
+**2. April dropped 48%** (q02, q12)
+Revenue went from Rp 58.7M in March to Rp 30.5M in April, then back up to Rp 54.6M in June. There are no transactions on 1, 2 and 3 April. That could be a data problem, so I wouldn't report the April figure until someone checks it.
+
+**3. Customers stayed but bought less** (q10)
+All 59 Q1 customers bought again in Q2, and one new customer joined. 39 customers ordered less often, and their orders went from 227 to 139. A Wilcoxon test gives p = 0.049, so the drop in frequency is just barely significant.
+
+**4. Malang grew, the other cities fell** (q06)
+| City | Q1 | Q2 | Change |
 |---|---|---|---|
-| 1 | Q2 revenue −12.1% is explained by **13.3% fewer transactions**; AOV moved +1.5% | q01, q03; Mann-Whitney p = 0.88 for order value | High |
-| 2 | **April collapsed −48% MoM** (Rp 58.7M → 30.5M), then recovered to Rp 54.6M in June (93% of March) | q02 | High for the drop; 1–3 April have **no records** (q12), so part of it may be a data gap |
-| 3 | **No churn**: 59/59 Q1 customers were active in Q2. **39 of 60 customers ordered less often**; their orders fell from 227 to 139 | q10; Wilcoxon p = 0.049 | Medium (borderline significance) |
-| 4 | **Malang +60%** became the #1 city; Surabaya −27%, Sidoarjo −18%, Batu −65%, Pasuruan −75% | q06; chi-square p < 0.001 | High; growth is broad (20 of 33 Malang customers spent more) |
-| 5 | **Devices −28%**, led by Router WiFi −43% | q07 | Medium |
-| 6 | Internet plan mix moved from **50 Mbps (−30%) toward 20 Mbps (+30%)** | q07; chi-square p = 0.07 | Low: a hypothesis to monitor, not a conclusion |
-| 7 | **Retail** = 58.5% of revenue; **SME** has the highest revenue per customer (Rp 4.9M); **Corporate** the lowest (Rp 3.7M) despite being the "large account" segment | q04 | High for H1 totals; segment trend differences are **not** significant (p = 0.69) |
-| 8 | Revenue is **not concentrated**: top 10 customers = 27.6%; 41 of 60 customers are needed for 80% | q09 | High |
+| Malang | Rp 35.7M | Rp 57.1M | +60% |
+| Sidoarjo | Rp 24.5M | Rp 20.2M | -18% |
+| Surabaya | Rp 58.9M | Rp 43.0M | -27% |
+| Batu | Rp 17.1M | Rp 5.9M | -65% |
+| Pasuruan | Rp 10.3M | Rp 2.6M | -75% |
 
-## Business interpretation
+The chi-square test for city by quarter gives p < 0.001. In Malang, 20 of 33 customers spent more in Q2.
 
-- **The customer base is healthy; engagement is not.** Because nobody left and order size held, the lost revenue is recoverable through activation rather than acquisition, which is usually cheaper.
-- **The problem is geographic.** Four cities declined at the same time Malang grew. That pattern points to something local (sales coverage, partner or technician capacity, competitor activity) rather than a market-wide demand drop. The data cannot tell which.
-- **Devices are an attachment product.** Router and mesh sales typically ride on new or upgraded internet subscriptions; their fall is consistent with fewer upgrade/installation orders (installation fees −22%).
-- **Corporate is under-monetised.** Seven corporate customers generate less per account than SME customers. Either the corporate offering is the same as SME (no corporate-specific products appear in the catalogue) or these accounts are under-served.
+**5. Devices fell 28%** (q07)
+Router WiFi went down 43% and installation fees went down 22%. The 50 Mbps plan fell 30% while the 20 Mbps plan grew 30%. The plan shift isn't significant (p = 0.07).
 
-## Recommendations
+**6. Segments** (q04, q05)
+Retail: 35 customers, 58.5% of revenue, Rp 4.6M per customer.
+SME: 18 customers, 32.1% of revenue, Rp 4.9M per customer.
+Corporate: 7 customers, 9.3% of revenue, Rp 3.7M per customer.
+All three segments changed by different amounts from Q1 to Q2, but the test says the mix didn't really change (p = 0.69).
 
-| Priority | Recommendation | Based on | Success metric |
-|---|---|---|---|
-| 1 | **Verify data completeness for 1–3 April** with the source system before reporting April numbers to management | Finding 2 | Gap explained or back-filled |
-| 2 | **Diagnose the four declining cities** by comparing them with Malang: sales headcount, partner activity and campaign calendar for Q2. Replicate what worked in Malang | Finding 4 | Surabaya back to its Q1 run-rate (≈ Rp 19.6M/month) |
-| 3 | **Run a re-activation programme for the 39 "buying less often" customers** (list from q10): account check-ins, bandwidth-upgrade offers (the only service that grew, +18%) | Finding 3 | Orders per active customer back to ≥ 5 per quarter |
-| 4 | **Bundle Router WiFi / Access Point with new and upgraded plans** to recover device attach rate | Finding 5 | Device revenue share back to Q1 level (26%) |
-| 5 | **Review the Corporate proposition** (pricing tiers, SLA products, dedicated account management) before investing in corporate acquisition | Finding 7 | Revenue per corporate customer ≥ SME level |
-| 6 | **Monitor the 20 Mbps vs 50 Mbps mix** monthly; act (upsell campaign) only if the shift persists in Q3 | Finding 6 | Mix shift significant over 2 quarters |
+**7. No dependence on big customers** (q09)
+The top 10 customers make up 27.6% of revenue. It takes 41 of the 60 customers to reach 80%.
+
+## What I would do
+
+1. **Check 1 to 3 April in the source system.** If those days are missing, the April drop is smaller than it looks.
+2. **Find out what happened outside Malang.** Compare sales staff, partners and promotions in each city during Q2. The goal is to get Surabaya back to about Rp 19.6M a month, its Q1 average.
+3. **Contact the 39 customers who ordered less.** The query q10 gives the list. Bandwidth upgrades grew 18%, so an upgrade offer is a good place to start.
+4. **Bundle routers with internet plans.** Devices were 26% of revenue in Q1 and 22% in Q2.
+5. **Review the Corporate offer.** Corporate customers spend less than SME customers. The product list has nothing aimed at companies, which may explain it.
+6. **Watch the 20 Mbps vs 50 Mbps split in Q3.** Act only if it keeps moving.
 
 ## Limitations
 
-1. **Synthetic data.** The dataset was generated for a data-pipeline workshop. Patterns are internally consistent but do not describe a real company; recommendations show *how* the analysis would drive decisions.
-2. **Small sample.** 560 transactions and 7 corporate customers; several differences are not statistically significant and are labelled as such.
-3. **No cost, margin, marketing or competitor data.** Findings are about revenue only; "most profitable" can only be read as "highest revenue".
-4. **Imputed quantities.** 24 rows (4.3%) had no quantity and were set to 1; if they were really 3 units, revenue would be up to 6.9% higher.
-5. **Possible undetected duplicate customers.** Several `customer_id`s share a company name (e.g. C006 and C011, *PT Berkah Sentosa*, same segment and join date). They are kept separate because the system key differs.
-6. **Only two quarters.** Seasonality cannot be separated from trend.
+- The data is synthetic. It was made for a workshop, not taken from a real company.
+- The sample is small. Only 7 customers are Corporate.
+- I only have revenue. Without costs I can't say which segment is most profitable.
+- 24 orders had no quantity and I filled them with 1. Revenue could be up to 6.9% higher.
+- Some customer IDs share a company name and might be duplicates (for example C006 and C011).
+- Two quarters can't show seasonality.

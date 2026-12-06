@@ -27,4 +27,4 @@ def rupiah_millions(ax, axis: str = "y") -> None:
 
 
 def idr(v: float) -> str:
-    return f"Rp {v/1e6:,.1f}M"
+    return f"Rp {int(v / 1e5 + 0.5) / 10:,.1f}M"
