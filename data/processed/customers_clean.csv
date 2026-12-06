@@ -1,0 +1,61 @@
+customer_id,customer_name,segment,join_date
+C001,PT Mitra Digital,SME,2025-11-28
+C002,Fajar Kartika,Retail,2025-11-17
+C003,Eko Putri,Retail,2025-02-13
+C004,PT Maju Mandiri,SME,2025-03-18
+C005,Budi Fajar,Retail,2025-10-10
+C006,PT Berkah Sentosa,SME,2025-03-04
+C007,Hendra Kartika,Retail,2025-08-24
+C008,Andi Sari,Retail,2025-04-23
+C009,Teguh Teguh,Retail,2025-10-28
+C010,Umar Yuni,Retail,2025-06-07
+C011,PT Berkah Sentosa,SME,2025-03-04
+C012,PT Sinar Digital,SME,2025-09-16
+C013,PT Berkah Sentosa,SME,
+C014,Kartika Nanda,Retail,2025-08-06
+C015,PT Sinar Abadi,Corporate,2025-03-22
+C016,PT Mitra Abadi,Corporate,2025-07-18
+C017,Lukman Sari,Retail,2025-11-23
+C018,PT Cahaya Sentosa,SME,2025-08-02
+C019,Andi Umar,Retail,2025-09-08
+C020,PT Berkah Jaya,Corporate,2025-11-19
+C021,PT Sinar Abadi,Corporate,2025-10-01
+C022,Indah Putri,Retail,2025-09-09
+C023,PT Mitra Jaya,SME,2025-01-28
+C024,PT Berkah Mandiri,SME,2025-02-17
+C025,Hendra Kartika,Retail,2025-12-02
+C026,PT Cahaya Digital,SME,
+C027,Budi Hendra,Retail,2025-11-10
+C028,Eko Andi,Retail,2025-04-10
+C029,PT Nusantara Sentosa,SME,2025-02-12
+C030,Putri Oki,Retail,2025-01-11
+C031,Kartika Maya,Retail,2025-03-22
+C032,Dewi Dewi,Retail,2025-01-18
+C033,Hendra Budi,Retail,2025-08-01
+C034,PT Mitra Abadi,SME,2025-06-23
+C035,Dewi Andi,Retail,2025-02-15
+C036,PT Sinar Digital,Corporate,2025-03-05
+C037,PT Cahaya Mandiri,SME,2025-05-19
+C038,Eko Teguh,Retail,2025-12-08
+C039,Gita Citra,Retail,
+C040,PT Sinar Abadi,SME,2025-12-21
+C041,Zaki Indah,Retail,2025-01-21
+C042,Nanda Umar,Retail,2025-06-21
+C043,Maya Maya,Retail,2025-02-07
+C044,PT Cahaya Digital,SME,2025-11-12
+C045,PT Mitra Digital,SME,2025-10-19
+C046,PT Nusantara Mandiri,SME,2025-05-14
+C047,Eko Dewi,Retail,2025-12-02
+C048,PT Maju Sentosa,SME,2025-08-11
+C049,PT Sinar Mandiri,Corporate,2025-01-02
+C050,Gita Joko,Retail,2025-06-09
+C051,Eko Umar,Retail,2025-08-11
+C052,Oki Gita,Retail,
+C053,Andi Lukman,Retail,2025-02-10
+C054,Dewi Kartika,Retail,2025-10-13
+C055,PT Mitra Abadi,Corporate,2025-01-07
+C056,Zaki Budi,Retail,2025-08-11
+C057,Sari Vina,Retail,2025-01-17
+C058,Nanda Vina,Retail,2025-12-20
+C059,Maya Hendra,Retail,2025-05-27
+C060,Eko Wahyu,Retail,2025-07-17
