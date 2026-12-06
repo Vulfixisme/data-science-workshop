@@ -19,7 +19,7 @@ sys.path.append(str(ROOT / "src"))
 import pipeline  # noqa: E402
 from viz_style import AQUA, BAD, BLUE, GOOD, GREY, INK_2, ORANGE, SEGMENT_COLORS  # noqa: E402
 
-st.set_page_config(page_title="Telco Sales Dashboard", page_icon="📶", layout="wide")
+st.set_page_config(page_title="Telco Sales Dashboard", layout="wide")
 
 
 @st.cache_data
@@ -34,7 +34,7 @@ def load_data() -> pd.DataFrame:
 
 
 def idr(v: float) -> str:
-    return f"Rp {v/1e6:,.1f}M"
+    return f"Rp {int(v / 1e5 + 0.5) / 10:,.1f}M"
 
 
 def pct(new: float, old: float) -> str | None:
@@ -53,8 +53,8 @@ def style(fig: go.Figure, height: int = 320) -> go.Figure:
 df = load_data()
 
 # ------------------------------------------------------------------ filters (one row, above the charts)
-st.title("📶 Telco Sales Dashboard · Jan–Jun 2026")
-st.caption("Regional internet provider, East Java · synthetic workshop data · source: `data/warehouse.duckdb`")
+st.title("Telco Sales Dashboard, Jan to Jun 2026")
+st.caption("Synthetic sales data from a data pipeline workshop.")
 
 f1, f2, f3, f4 = st.columns([1.4, 1, 1, 1])
 date_range = f1.date_input("Period", (df["transaction_date"].min().date(), df["transaction_date"].max().date()),
@@ -81,7 +81,7 @@ k[3].metric("Avg order value", f"Rp {d['total_amount'].mean()/1e3:,.0f}k",
             pct(q2["total_amount"].mean(), q1["total_amount"].mean()) if len(q1) and len(q2) else None)
 tpc = lambda x: len(x) / x["customer_id"].nunique() if len(x) else 0  # noqa: E731
 k[4].metric("Orders per customer", f"{tpc(d):.1f}", pct(tpc(q2), tpc(q1)) if len(q1) and len(q2) else None)
-st.caption("Deltas compare Q2 with Q1 inside the current filter.")
+st.caption("The small numbers under each card compare Q2 with Q1 for the current filters.")
 
 # ------------------------------------------------------------------ trend + segment
 c1, c2 = st.columns([1.6, 1])
@@ -149,15 +149,15 @@ c5.dataframe(
     },
 )
 
-c6.subheader("Key insights (full data)")
+c6.subheader("Notes (all data, no filters)")
 c6.markdown(
     """
-- **Q2 revenue −12.1%** vs Q1, driven by **13% fewer orders**; average order value was flat.
-- **April fell 48%** month-over-month; 1–3 April have no sales, so check data completeness.
-- **No churn**: all 59 Q1 customers bought again, but **39 of 60 ordered less often**.
-- **Malang +60%** and is now #1; Surabaya −27%, Batu −65%, Pasuruan −75%.
-- **Devices −28%** (Router WiFi −43%), the weakest category.
-- **SME** has the highest revenue per customer; **Corporate** the lowest.
+- Q2 revenue was 12.1% lower than Q1. There were 13% fewer orders, but order size stayed the same.
+- April fell 48% from March. There is no data for 1 to 3 April.
+- All 59 Q1 customers bought again in Q2, but 39 of 60 ordered less often.
+- Malang grew 60%. Surabaya fell 27%, Batu 65% and Pasuruan 75%.
+- Device sales fell 28%, mostly Router WiFi.
+- SME customers spend the most per customer, Corporate the least.
 """
 )
 
